@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="container-todo">
+        <div class="header">
+            <h1><i class="bi bi-check2-square"></i> Todo App</h1>
+            <p>Stay organized and productive</p>
+        </div>
+
+        <div class="input-group-custom">
+            <input 
+                type="text" 
+                id="todoInput" 
+                placeholder="Add a new task..."
+                onkeypress="if(event.key === 'Enter') addTodo()"
+            >
+            <button class="btn-add" onclick="addTodo()">
+                <i class="bi bi-plus-lg"></i> Add
+            </button>
+        </div>
+
+        <ul class="todo-list" id="todoList">
+            <div class="empty-state">
+                <i class="bi bi-inbox"></i>
+                <p>No tasks yet. Add one to get started!</p>
+            </div>
+        </ul>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number" id="totalCount">0</div>
+                <div class="stat-label">Total</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="completedCount">0</div>
+                <div class="stat-label">Completed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="pendingCount">0</div>
+                <div class="stat-label">Pending</div>
+            </div>
+        </div>
+    </div>
+    <script src="./app.js"></script>
+</body>
+</html>
